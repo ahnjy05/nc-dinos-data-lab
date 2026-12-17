@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071D3D">
+  <title>ROAD TO OCTOBER — NC DINOS DATA LAB</title>
+  <link rel="stylesheet" href="web/site.css">
+  <script defer src="web/summary.js"></script>
+  <script defer src="web/matrix.js"></script>
+  <script defer src="web/ab-results.js"></script>
+  <script defer src="web/charts.js"></script>
+  <script defer src="web/ab-protocol.js"></script>
+  <script defer src="web/experiment.js"></script>
+  <script defer src="web/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#presentation"><span class="brand-mark" aria-hidden="true"></span><span>ROAD TO OCTOBER<small>NC DINOS DATA LAB</small></span></a>
+  <nav aria-label="사이트 메뉴">
+    <a href="#presentation">Presentation</a><a href="#dashboard">Dashboard</a><a href="#simulator">Simulator</a>
+    <a href="#ab-test">A/B Test</a><a href="#methodology">Methodology</a>
+  </nav>
+</header>
+<main>
+<section id="presentation" class="page" aria-label="발표">
+  <div class="stage" id="stage">
+    <div id="deck" class="deck"></div>
+    <div class="deck-controls">
+      <button id="previous" aria-label="이전 슬라이드">←</button><output id="page-number" aria-live="polite"></output><button id="next" aria-label="다음 슬라이드">→</button>
+      <div class="progress" role="progressbar" aria-label="발표 진행률" aria-valuemin="0" aria-valuemax="9"><span></span></div>
+      <div class="motion-controls" data-motion-controls aria-label="발표 애니메이션"></div>
+      <button id="motion" aria-pressed="true">모션 켜짐</button><button id="fullscreen">전체화면</button>
+    </div>
+  </div>
+  <div class="deck-note">발표 3분 30초 <span>← → · PageUp / PageDown · Home / End</span></div>
+</section>
+<section id="dashboard" class="page wrap" hidden>
+  <header class="page-heading"><p class="eyebrow">2021–2026 KBO</p><h1>분석 대시보드</h1><p>컷오프, 승률 관련 지표, NC의 개선 시나리오를 살펴봅니다.</p></header>
+  <div class="tools motion-controls dashboard-motion" data-motion-controls aria-label="대시보드 애니메이션"></div>
+  <div id="trend-dashboard" class="analysis-panel"></div>
+  <div id="matrix-panel" class="analysis-panel"></div>
+  <div id="radar-panel" class="analysis-panel"></div>
+  <div id="local-panel" class="analysis-panel"></div>
+  <div id="figure-list"></div>
+  <section class="analysis-panel" aria-labelledby="ab-dashboard-title"><h2 id="ab-dashboard-title">A/B 실험 결과</h2><div id="ab-dashboard-results">실험 준비 완료 · 결과 수집 전</div></section>
+</section>
+<section id="simulator" class="page wrap" hidden>
+  <header class="page-heading"><p class="eyebrow">ROAD TO 75 WINS</p><h1>기대승수 계산기</h1><p>2026년 NC의 144경기와 2무를 고정하고 시즌 득점·실점을 바꿉니다.</p></header>
+  <div id="simulator-main" class="analysis-panel"></div>
+  <div id="waterfall" class="analysis-panel"></div>
+</section>
+<section id="ab-test" class="page wrap" hidden>
+  <header class="page-heading"><p class="eyebrow">EXPERIMENT DESIGN</p><h1>표와 그래프, 어느 쪽이 더 잘 전달될까?</h1><p>동일한 컷오프 데이터와 질문으로 정보 표현 방식의 차이를 비교합니다.</p></header>
+  <div id="experiment"></div>
+</section>
+<section id="methodology" class="page wrap" hidden>
+  <header class="page-heading"><p class="eyebrow">RESEARCH NOTES</p><h1>데이터와 방법</h1></header>
+  <div class="method-grid">
+    <article><h2>출처와 분석 단위</h2><p>2021~2026년 KBO 10구단, 총 60개 팀·시즌의 공식 정규시즌 순위와 타격·투수·수비·주루 기록을 사용했습니다. 동률 결정전은 최종 순위에 반영하고 정규시즌 승패에 더하지 않았습니다.</p><p><a href="https://www.koreabaseball.com/Record/TeamRank/TeamRankDaily.aspx">KBO 일자별 팀 순위</a> · <a href="https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx">KBO 팀 기록실</a></p></article>
+    <article><h2>승률과 진출 기준</h2><p>승률은 승 ÷ (승 + 패)입니다. 순위 5위의 반올림 전 승률을 컷오프로 사용하고, 진출 여부는 공식 최종 순위로 구분했습니다. 평균 ± 표준편차는 관측된 산포를 나타냅니다.</p></article>
+    <article><h2>상관과 회귀</h2><p>Pearson과 Spearman으로 관련성을 비교했습니다. 시즌 표준화는 시즌별 평균과 표본표준편차를 사용했습니다. OPS·ERA 모형은 시즌을 하나씩 제외해 검증했습니다. 모형은 이미 관측된 동시즌 기록을 설명합니다.</p></article>
+    <article><h2>기대승수</h2><p>P = R² / (R² + RA²), 기대승수 = P × 142. 2026년 NC의 경기 수와 무승부 수를 고정합니다. 전체 표본 승수 RMSE 4.64승은 관측 오차 요약입니다.</p></article>
+    <article><h2>검증과 한계</h2><p>2022년 공격 도루와 수비 허용 도루 집계 차이 26개는 보존하고 경고로 기록했습니다. 6시즌 관찰 자료는 인과효과를 식별하지 않으며 상대팀 변화와 선수 구성은 시나리오에 반영되지 않습니다.</p></article>
+    <article><h2>공개 범위</h2><p>원본의 이용허락 및 공개 재배포 범위는 미확인입니다. 발표용에는 최소 집계와 자체 분석 결과만 구성했습니다. 개별 팀·시즌 자료가 필요한 세부 기능은 로컬 전용입니다. 공개 전에 집계와 SVG 이용 범위를 검토합니다.</p></article>
+  </div>
+</section>
+</main>
+<footer class="footer"><span>ROAD TO OCTOBER · NC DINOS DATA LAB</span><span>데이터리터러시의 이해</span></footer>
+<noscript>이 발표자료를 보려면 JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>

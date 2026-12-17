@@ -147,13 +147,6 @@
           !Number.isFinite(r.accuracy)||r.accuracy<0||r.accuracy>1||
           !Number.isFinite(r.mean_seconds)||r.mean_seconds<0||r.mean_seconds>120||
           !Number.isFinite(r.ease)||r.ease<1||r.ease>5))return;
-    if(data.demo===true){
-      if(data.actual_response_count!==0||rows.some(r=>r.n!==5)||!Number.isFinite(rows[0].median_seconds)||!Number.isFinite(rows[1].median_seconds))return;
-      const group=v=>rows.find(r=>r.version===v),a=group('A'),b=group('B');
-      const metric=(label,key,max,digits,suffix)=>'<div class="ab-demo-metric"><strong>'+label+'</strong>'+['A','B'].map(v=>{const r=v==='A'?a:b,n=r[key],width=Math.max(0,Math.min(100,n/max*100));return '<div class="ab-demo-barrow"><span>'+v+'</span><i><b class="'+(v==='B'?'is-b':'')+'" style="width:'+width+'%"></b></i><em>'+n.toFixed(digits)+suffix+'</em></div>';}).join('')+'</div>';
-      el.innerHTML='<div class="ab-demo-label">모의 응답 기반 분석 시연 · 실제 참여자 응답 0건</div><table class="ab-demo-summary"><thead><tr><th>표현 방식</th><th>모의 응답 n</th><th>평균 정답률</th><th>평균 시간</th><th>중앙값 시간</th><th>이해 용이성</th></tr></thead><tbody>'+rows.map(r=>'<tr><th>'+(r.version==='A'?'A안 · 표':'B안 · 선 그래프')+'</th><td>'+r.n+'</td><td>'+(r.accuracy*100).toFixed(0)+'%</td><td>'+r.mean_seconds.toFixed(1)+'초</td><td>'+r.median_seconds.toFixed(0)+'초</td><td>'+r.ease.toFixed(1)+'/5</td></tr>').join('')+'</tbody></table><div class="ab-demo-metrics">'+metric('평균 정답률','accuracy',1,0,'%')+metric('평균 응답 시간','mean_seconds',60,1,'초')+metric('평균 이해 용이성','ease',5,1,'점')+'</div><p class="ab-demo-caution">모의 응답 기반 분석 시연입니다. 모의 데이터의 차이를 실제 실험 효과로 해석하지 않습니다.</p>';
-      return;
-    }
     el.innerHTML='<table><thead><tr><th>안</th><th>n</th><th>정답률</th><th>평균 시간</th><th>이해 용이성</th></tr></thead><tbody>'+
       rows.map(r=>'<tr><th>'+r.version+'</th><td>'+r.n+'</td><td>'+(r.accuracy*100).toFixed(1)+'%</td><td>'+r.mean_seconds.toFixed(1)+'초</td><td>'+r.ease.toFixed(2)+'/5</td></tr>').join('')+'</tbody></table>';
   }

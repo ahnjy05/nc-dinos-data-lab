@@ -31,10 +31,13 @@
       ['bb9','hr9','ra_pg','runs_pg'].map(id=>{const b=benchmark(id);return '<tr><th scope="row">'+b.label+'</th><td>'+fmt(b.nc)+'</td><td>'+fmt(b.qualified_2026_mean)+'</td><td>'+b.favorable_rank+'위</td></tr>';}).join('')+'</tbody></table>'+
       '<div class="reveal"><h3>실점 억제를 우선 검토</h3><p>볼넷과 피홈런 허용이 진출팀 평균보다 높았습니다.</p><p class="note" style="margin-top:1em">경기당 도루 성공은 '+benchmark('sb_pg').favorable_rank+'위, 경기당 주루사는 '+benchmark('oob_pg').favorable_rank+'위였습니다.</p></div></div><p class="note">진출 5개 팀의 단순평균 · 순위는 지표별 유리한 방향을 반영</p>'),
     slide(7,'','<p class="eyebrow">SCENARIO SIMULATOR</p><h2>ROAD TO 75 WINS</h2><div id="simulator-slide" class="push"></div>'),
-    slide(8,'','<p class="eyebrow">EXPERIMENT DEMONSTRATION</p><h2>데이터 표현 방식에 따른 정보 이해도 비교</h2><p class="lede">동일 데이터 · 동일 문항 · 표현 방식만 변경</p>'+
-      '<div class="ab-pair"><article><h3>A안 · 표 형식</h3><p>연도별 NC 승률과 정규시즌 5위 컷오프</p><table><thead><tr><th>연도</th><th>NC</th><th>5위</th></tr></thead><tbody>'+D.cutoffs.map(r=>'<tr><td>'+r.season+'</td><td>'+fmt(r.nc_precise)+'</td><td>'+fmt(r.cutoff_precise)+'</td></tr>').join('')+'</tbody></table></article>'+
-      '<article><h3>B안 · 선 그래프 형식</h3><p>동일한 두 승률의 연도별 변화</p><div class="ab-demo-line">'+C.svg(420,130,'NC 승률과 5위 컷오프 승률 · 동일 데이터',C.poly(D.cutoffs.map((r,i)=>[28+i*73,112-(r.nc_precise-.42)*670]),'#315c91',3)+C.poly(D.cutoffs.map((r,i)=>[28+i*73,112-(r.cutoff_precise-.42)*670]),'#9d7837',3,'7 5')+D.cutoffs.map((r,i)=>C.dot(28+i*73,112-(r.nc_precise-.42)*670,3,'#315c91')+C.dot(28+i*73,112-(r.cutoff_precise-.42)*670,3,'#9d7837')+C.text(28+i*73,128,String(r.season).slice(2),11,'#526279','middle')).join(''))+'</div></article></div>'+
-      '<div class="ab-demo-result note push" data-ab-results>모의 응답 기반 분석 시연 · 실제 참여자 응답 0건</div><p class="note">모의 응답 기반 분석 시연입니다. 실제 응답은 0건이며, 이 차이를 실제 실험 효과로 해석하지 않습니다.</p>'),
+    slide(8,'','<p class="eyebrow">A/B TEST — EXPERIMENT DESIGN</p><h2>데이터 표현 방식에 따른 정보 이해도 비교</h2><div class="ab-pair"><article class="ab-format ab-format-table"><div class="ab-format-head"><span>A</span><div><h3>A안 · 표 형식</h3><p>연도별 수치를 행과 열로 비교</p></div></div><table><thead><tr><th>시즌</th><th>NC 승률</th><th>5위 컷오프</th></tr></thead><tbody>'+D.cutoffs.map(r=>'<tr><td>'+r.season+'</td><td>'+fmt(r.nc_precise)+'</td><td>'+fmt(r.cutoff_precise)+'</td></tr>').join('')+'</tbody></table></article>'+
+      '<article class="ab-format ab-format-line"><div class="ab-format-head"><span>B</span><div><h3>B안 · 선 그래프 형식</h3><p>동일한 두 승률의 연도별 변화</p></div></div><div class="ab-line-wrap">'+C.svg(520,245,'NC와 5위 컷오프 승률 · 2021–2026',
+        [.45,.50,.55].map(v=>C.line(54,216-(v-.43)*900,505,216-(v-.43)*900,'#d8e1eb',1)+C.text(48,220-(v-.43)*900,fmt(v,2),12,'#526279','end')).join('')+
+        C.poly(D.cutoffs.map((r,i)=>[67+i*85,216-(r.nc_precise-.43)*900]),'#315c91',4)+
+        C.poly(D.cutoffs.map((r,i)=>[67+i*85,216-(r.cutoff_precise-.43)*900]),'#9a783d',4,'8 6')+
+        D.cutoffs.map((r,i)=>C.dot(67+i*85,216-(r.nc_precise-.43)*900,5,'#315c91')+C.dot(67+i*85,216-(r.cutoff_precise-.43)*900,5,'#9a783d')+C.text(67+i*85,240,String(r.season).slice(2),13,'#526279','middle')).join(''))+'</div><div class="ab-legend"><span>● NC 승률</span><span>● 5위 컷오프</span></div></article></div>'+
+      '<div class="ab-plan"><div><b>목적</b><span>표현 방식에 따른 정보 이해도 비교</span></div><div><b>방법</b><span>무작위 배정 · 같은 데이터와 문항</span></div><div><b>측정</b><span>정답률 · 응답 시간 · 이해 용이성</span></div><div><b>다음 단계</b><span>참여자 응답 수집 후 집단 간 비교</span></div></div><a class="ab-join" href="#ab-test">A/B 테스트 참여 안내 <span aria-hidden="true">↗</span></a>'),
     slide(9,'closing','<p class="eyebrow">THE TAKEAWAY</p><h2>가을야구를 향한 데이터의 조건</h2><div class="takeaways"><ul><li>평균 진출 기준 '+fmt(stats.mean)+'</li><li>목표 '+D.targetWins[0]+'~'+D.targetWins[1]+'승</li><li>볼넷·피홈런 허용 개선 검토</li><li>득점 증가와 실점 감소 병행</li></ul>'+
       '<div class="reveal"><p class="big-call">'+fmt(D.expected[1].expected_wins,2)+'승</p><p>시즌 22득점 증가 + 72실점 감소의 기대승수</p><div id="slide-waterfall"></div></div></div>'+
       '<p class="note">6시즌 관찰 자료 · 인과관계 미확인 · 상대팀 변화와 선수 구성 미반영 · 실제 진출을 보장하지 않습니다.</p><div class="close-meta"><strong>감사합니다</strong><strong>Q&amp;A</strong></div>'),
@@ -98,7 +101,7 @@
   }
   function controls(container){
     container.innerHTML='<label><span class="sr-only">애니메이션 배속</span><select data-speed aria-label="애니메이션 배속">'+
-      [.5,.75,1,1.5,2].map(v=>'<option value="'+v+'"'+(v===1?' selected':'')+'>'+v+'배속</option>').join('')+'</select></label>'+
+      [.5,.75,1,1.5,2].map(v=>'<option value="'+v+'"'+(v===1.5?' selected':'')+'>'+v+'배속</option>').join('')+'</select></label>'+
       '<button data-motion-action="play">재생</button><button data-motion-action="pause">일시정지</button>'+
       '<button data-motion-action="restart">다시 재생</button><button data-motion-action="skip">건너뛰기</button>';
     container.querySelector('select').onchange=e=>{

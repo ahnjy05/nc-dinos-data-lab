@@ -16,11 +16,12 @@
   const reduced=()=>document.body.classList.contains('motion-off');
   const timing={cover:1500,slide:600,flow:800,trend:1500,count:2000,bar:1500,heat:2000,
     scatter:2500,regression:1500,radar:2000,race:2500,waterfall:1200,simulator:500};
-  let speed=1;
+  let speed=1.5;
   function setSpeed(value){
     speed=value;
     document.documentElement.style.setProperty('--sim-motion',timing.simulator/speed+'ms');
   }
+  setSpeed(speed);
   function clock(duration,draw){
     let elapsed=duration,frame=0,last=null;
     function stop(){cancelAnimationFrame(frame);frame=0;last=null;}
